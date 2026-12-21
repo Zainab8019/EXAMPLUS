@@ -23,7 +23,6 @@ class Attempt extends Model
     protected $attributes = ['status' => 'in_progress'];
 
     // Transforme ces colonnes en objets date (Carbon) automatiquement
-    protected $attributes = ['status' => 'in_progress'];
 
     protected function casts(): array
     {
