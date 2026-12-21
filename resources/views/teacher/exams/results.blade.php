@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.teacher')
 @section('content')
 <div class="d-flex justify-content-between mb-3"><h3>{{ $exam->title }} — {{ __('Résultats') }}</h3>
 <form method="post" action="{{ route('teacher.exams.publish-results', $exam) }}">@csrf<button class="btn btn-{{ $exam->results_published ? 'outline-secondary' : 'success' }}">{{ $exam->results_published ? __('Masquer les notes') : __('Publier les notes') }}</button></form></div>

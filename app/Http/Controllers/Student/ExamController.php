@@ -7,10 +7,7 @@ use App\Models\Attempt;
 use App\Models\Exam;
 use Illuminate\Http\Request;
 
-/**
- * Tout le côté ÉTUDIANT dans un seul contrôleur :
- * liste des examens -> démarrer -> passer l'examen -> soumettre -> résultat.
- */
+
 class ExamController extends Controller
 {
     const MAX_AVERTISSEMENTS = 3; // au 3e avertissement : élimination
@@ -69,7 +66,7 @@ class ExamController extends Controller
 
         // IMPORTANT : on ne charge PAS la colonne is_correct => les bonnes réponses
         // n'arrivent jamais dans le navigateur de l'étudiant.
-        $questions = $attempt->exam->questions()->with('choices:id,question_id,text')->get();
+        $questions = $attempt->exam->questions()->with('choices:id,question_id,text,text_translations')->get();
 
         // Mélange : ordre "aléatoire" mais identique si l'étudiant rafraîchit la page
         $questions = $questions->sortBy(fn ($q) => crc32($attempt->id.'-'.$q->id))->values();

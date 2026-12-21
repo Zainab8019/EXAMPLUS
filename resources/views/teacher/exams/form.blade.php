@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.teacher')
 @section('content')
 @php
  $selected = old('selected', $exam->exists ? $exam->questions->pluck('id')->all() : []);
@@ -20,7 +20,7 @@
 <table class="table table-sm align-middle"><thead><tr><th></th><th>{{ __('Question') }}</th><th>Type</th><th>{{ __('Module') }}</th><th style="width:110px">{{ __('Points') }}</th></tr></thead><tbody>
 @forelse($questions as $q)
 <tr><td><input type="checkbox" class="form-check-input" name="selected[]" value="{{ $q->id }}" @checked(in_array($q->id, $selected))></td>
-<td>{{ \Illuminate\Support\Str::limit($q->text, 90) }}</td><td>{{ $q->type }}</td><td>{{ $q->module->code }}</td>
+<td>{{ \Illuminate\Support\Str::limit($q->translatedText(), 90) }}</td><td>{{ $q->type }}</td><td>{{ $q->module->code }}</td>
 <td><input type="number" step="0.25" min="0.25" name="points[{{ $q->id }}]" class="form-control form-control-sm" value="{{ old("points.$q->id", $pts[$q->id] ?? $q->points) }}"></td></tr>
 @empty<tr><td colspan="5" class="text-muted">{{ __('Créez d\'abord des questions dans la banque de questions.') }}</td></tr>@endforelse
 </tbody></table>

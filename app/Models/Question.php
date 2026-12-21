@@ -29,6 +29,16 @@ class Question extends Model
         ];
     }
 
+    // Si le texte est modifié, l'ancienne traduction n'est plus valable
+    protected static function booted(): void
+    {
+        static::updating(function (Question $q) {
+            if ($q->isDirty('text') && ! $q->isDirty('text_translations')) {
+                $q->text_translations = null;
+            }
+        });
+    }
+
     public function module()
     {
         return $this->belongsTo(Module::class);

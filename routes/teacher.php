@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Route;
 
 // Routes de l'enseignant : /teacher/...  (réservées au rôle "teacher")
 Route::middleware(['auth', 'role:teacher'])->prefix('teacher')->name('teacher.')->group(function () {
-    Route::get('/', [ExamController::class, 'index'])->name('dashboard');
+    Route::get('/', [\App\Http\Controllers\Teacher\DashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('questions', QuestionController::class)->except('show');
     Route::resource('exams', ExamController::class)->except('show');
