@@ -3,7 +3,7 @@ WORKDIR /app
 COPY composer.json composer.lock* ./
 RUN composer install --no-dev --no-scripts --no-autoloader --no-interaction --prefer-dist
 
-FROM php:8.3-fpm
+FROM php:8.4-fpm
 RUN apt-get update && apt-get install -y --no-install-recommends libzip-dev unzip \
     && docker-php-ext-install pdo_mysql zip opcache \
     && rm -rf /var/lib/apt/lists/*
