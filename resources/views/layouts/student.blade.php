@@ -278,6 +278,7 @@
         </nav>
 
         <div class="sidebar-bottom">
+            @include('partials.profile')
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit" class="logout-button">
@@ -345,13 +346,14 @@
 
     <script>
         function afficherEmailAdmin() {
-            const emailAdmin = @json(config('mail.from.address'));
+            const emailAdmin = @json(\App\Models\User::where('role', 'admin')->value('email'));
 
             alert("Email de l'administration : " + emailAdmin);
         }
     </script>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @stack('modals')
     @stack('scripts')
 
 </body>

@@ -1,5 +1,4 @@
-```blade
-@extends('layouts.app')
+@extends('layouts.teacher')
 
 @section('content')
 

@@ -22,13 +22,13 @@
 @php($sv = $saved->get($q->id))
 <div class="card p-4 mb-3 question" data-index="{{ $i }}" data-qid="{{ $q->id }}" data-type="{{ $q->type }}">
   <div class="d-flex justify-content-between"><h5>{{ __('Question') }} {{ $i + 1 }} / {{ $questions->count() }}</h5><span class="text-muted">{{ $q->pivot->points }} pts</span></div>
-  <p class="fs-5" style="white-space:pre-line">{{ $q->text }}</p>
+  <p class="fs-5" style="white-space:pre-line">{{ $q->translatedText() }}</p>
   @if($q->type === 'open')
     <textarea class="form-control answer" rows="6" placeholder="{{ __('Votre réponse...') }}">{{ $sv?->text_answer }}</textarea>
   @else
     @foreach($q->choices as $c)
     <div class="form-check mb-2"><input class="form-check-input answer" id="c{{ $c->id }}" type="{{ $q->type === 'qcm' ? 'checkbox' : 'radio' }}" name="q{{ $q->id }}" value="{{ $c->id }}" @checked(in_array($c->id, $sv?->choice_ids ?? []))>
-    <label class="form-check-label" for="c{{ $c->id }}">{{ $c->text }}</label></div>
+    <label class="form-check-label" for="c{{ $c->id }}">{{ $c->translatedText() }}</label></div>
     @endforeach
   @endif
 </div>

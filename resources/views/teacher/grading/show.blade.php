@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.teacher')
 @section('content')
 <a href="{{ route('teacher.exams.results', $attempt->exam) }}">← {{ __('Retour aux résultats') }}</a>
 <h3 class="mt-2">{{ $attempt->student->name }} — {{ $attempt->exam->title }}</h3>
@@ -14,13 +14,13 @@
 <form method="post" action="{{ route('teacher.attempts.grade', $attempt) }}">@csrf
 @foreach($attempt->exam->questions as $i => $q)
 @php($a = $answers->get($q->id))
-<div class="card p-3 mb-3"><div class="d-flex justify-content-between"><strong>{{ $i + 1 }}. {{ $q->text }}</strong><span class="text-muted">{{ $q->pivot->points }} pts</span></div>
+<div class="card p-3 mb-3"><div class="d-flex justify-content-between"><strong>{{ $i + 1 }}. {{ $q->translatedText() }}</strong><span class="text-muted">{{ $q->pivot->points }} pts</span></div>
 @if($q->type === 'open')
   <div class="bg-light p-2 mt-2 rounded">{{ $a?->text_answer ?: __('(pas de réponse)') }}</div>
   <div class="mt-2 d-flex align-items-center gap-2"><label>{{ __('Points') }} :</label><input type="number" step="0.25" min="0" max="{{ $q->pivot->points }}" name="points[{{ $q->id }}]" class="form-control" style="width:110px" value="{{ $a?->points_awarded }}"></div>
 @else
   <ul class="mt-2 mb-1">@foreach($q->choices as $c)
-    <li class="{{ $c->is_correct ? 'text-success fw-bold' : '' }}">{{ in_array($c->id, $a?->choice_ids ?? []) ? '☑' : '☐' }} {{ $c->text }}</li>@endforeach</ul>
+    <li class="{{ $c->is_correct ? 'text-success fw-bold' : '' }}">{{ in_array($c->id, $a?->choice_ids ?? []) ? '☑' : '☐' }} {{ $c->translatedText() }}</li>@endforeach</ul>
   <small class="text-muted">{{ __('Points obtenus') }} : {{ $a?->points_awarded ?? 0 }}</small>
 @endif</div>
 @endforeach

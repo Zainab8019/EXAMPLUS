@@ -444,7 +444,7 @@
                 Un problème de connexion ?
 
                 <a href="#"
-                   onclick="alert('Email de l’administration : {{ config('mail.from.address') }}'); return false;">
+                   onclick="alert('Email de l’administration : {{ \App\Models\User::where('role', 'admin')->value('email') }}'); return false;">
                     Contacter l'administration
                 </a>
             </div>
