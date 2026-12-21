@@ -1,0 +1,17 @@
+# ===== MACHINE 2 : SERVEUR DE BASE DE DONNEES (MySQL 8) =====
+# Usage : cp .env.db.example .env.db  (puis editer)  ->  docker compose -f docker-compose.db.yml up -d
+services:
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    env_file: .env.db
+    ports: ["3306:3306"]     # a restreindre par pare-feu a l'IP du serveur web uniquement
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+volumes:
+  mysql_data:

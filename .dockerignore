@@ -1,0 +1,7 @@
+.git
+.env
+.env.web
+.env.db
+node_modules
+vendor
+storage/logs/*
