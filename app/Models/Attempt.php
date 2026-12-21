@@ -17,8 +17,10 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Attempt extends Model
 {
-    protected $fillable = ['exam_id', 'user_id', 'started_at', 'deadline_at', 'submitted_at',
+      protected $fillable = ['exam_id', 'user_id', 'started_at', 'deadline_at', 'submitted_at',
         'status', 'score', 'max_score', 'warnings'];
+
+    protected $attributes = ['status' => 'in_progress'];
 
     // Transforme ces colonnes en objets date (Carbon) automatiquement
     protected function casts(): array
