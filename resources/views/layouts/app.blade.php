@@ -43,6 +43,7 @@
     <a class="item {{ request()->routeIs('admin.groupes.*') ? 'active' : '' }}" href="{{ route('admin.groupes.index') }}"><i class="fa-solid fa-people-group"></i>{{ __('Groupes') }}</a>
     <a class="item {{ request()->routeIs('admin.modules.*') ? 'active' : '' }}" href="{{ route('admin.modules.index') }}"><i class="fa-solid fa-book"></i>{{ __('Modules') }}</a>
     <div class="help">@include('partials.contact')</div>
+    @include('partials.profile')
 </aside>
 @endif
 
@@ -70,6 +71,7 @@
     @unless($admin) @include('partials.contact') @endunless
 </div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+@stack('modals')
 @stack('scripts')
 </body>
 </html>
