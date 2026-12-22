@@ -1,4 +1,3 @@
-
 <!doctype html>
 @php($rtl = app()->getLocale() === 'ar')
 <html lang="{{ app()->getLocale() }}" dir="{{ $rtl ? 'rtl' : 'ltr' }}">
@@ -10,6 +9,8 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap{{ $rtl ? '.rtl' : '' }}.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         :root {
@@ -233,6 +234,31 @@
             .student-content {
                 padding: 20px 14px;
             }
+        }
+
+        /* ===== Style ExamPlus, comme l'espace enseignant ===== */
+        :root { --primary: #7a1843; --primary-dark: #551033; --background: #f6f3f4; }
+
+        body { font-family: Inter, Arial, sans-serif; }
+
+        .student-sidebar { background: linear-gradient(#741a40, #551033); overflow-y: auto; }
+        .brand-icon { background: #ffffff18; color: #fff; border: 1px solid #ffffff30; }
+
+        .sidebar-link { padding: 13px 16px; border-radius: 12px; font-weight: 500; }
+        .sidebar-link:hover { background: #ffffff18; color: #fff; }
+        .sidebar-link.active { background: #fff; color: var(--primary); }
+
+        .student-header { background: #fffdfb; border-bottom: 1px solid #ece6e8; }
+        .language-link { font-weight: 600; }
+        .language-link.active { background: #f1e1e8; }
+        .profile-avatar { width: 42px; height: 42px; background: #d99a8f; color: #2b2430; }
+
+        .card { border: 1px solid #e9e4e8; border-radius: 16px; background: #fffdfb; }
+
+        @media (min-width: 769px) {
+            .student-sidebar { width: 260px; }
+            .student-main { margin-left: 260px; }
+            html[dir="rtl"] .student-main { margin-left: 0; margin-right: 260px; }
         }
     </style>
 
