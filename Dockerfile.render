@@ -1,1 +1,30 @@
+# Image unique pour Render : Apache + PHP 8.4 + Laravel
+FROM composer:2 AS vendor
+WORKDIR /app
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --no-scripts --no-autoloader --no-interaction --prefer-dist --ignore-platform-reqs
 
+FROM php:8.4-apache
+RUN apt-get update && apt-get install -y --no-install-recommends libzip-dev unzip ca-certificates \
+    && docker-php-ext-install pdo_mysql zip opcache \
+    && a2enmod rewrite \
+    && rm -rf /var/lib/apt/lists/*
+
+# Apache sert le dossier public/ sur le port fourni par Render
+ENV PORT=10000
+RUN sed -ri 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/000-default.conf \
+    && sed -ri 's!<VirtualHost \*:80>!<VirtualHost *:${PORT}>!' /etc/apache2/sites-available/000-default.conf \
+    && sed -ri 's!^Listen 80$!Listen ${PORT}!' /etc/apache2/ports.conf \
+    && sed -ri 's!AllowOverride None!AllowOverride All!g' /etc/apache2/apache2.conf
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+WORKDIR /var/www/html
+COPY . .
+COPY --from=vendor /app/vendor ./vendor
+RUN composer dump-autoload --optimize --no-dev --no-scripts \
+    && chown -R www-data:www-data storage bootstrap/cache
+
+COPY docker/php/entrypoint.sh /entrypoint.sh
+RUN sed -i 's/\r$//' /entrypoint.sh && chmod +x /entrypoint.sh
+ENTRYPOINT ["/entrypoint.sh"]
+CMD ["apache2-foreground"]
