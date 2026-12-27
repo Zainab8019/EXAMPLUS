@@ -16,6 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias(['role' => RoleMiddleware::class]);
+        $middleware->trustProxies(at: '*'); // HTTPS derrière Render
         $middleware->web(append: [SetLocale::class, EnsureSingleSession::class]);
         $middleware->redirectGuestsTo(fn () => route('login'));
     })
